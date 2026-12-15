@@ -1,8 +1,8 @@
-# Generated from Lapilli v0.76.1's recipes/backtest/action.yml by
+# Generated from Lapilli v0.76.2's recipes/backtest/action.yml by
 # recipes/backtest/marketplace in lapilli-project/lapilli: do not edit it by hand.
 # The code it runs is lapilli-project/lapilli's recipes/backtest, at the commit
-# the tag v0.76.1 names. The documentation is
-# https://github.com/lapilli-project/lapilli/blob/v0.76.1/recipes/backtest/README.md
+# the tag v0.76.2 names. The documentation is
+# https://github.com/lapilli-project/lapilli/blob/v0.76.2/recipes/backtest/README.md
 name: Lapilli alert rules backtest
 description: Backtest the alert rules a pull request changes against your metric history, and comment the report on the pull request.
 author: Lapilli
@@ -23,7 +23,7 @@ inputs:
     description: With serve-url and paths, where a Loki ruler's rule files are, files or directories in the repository, space-separated, none of paths; sent as a Loki ruler's, which serve backtests where its own rules hold one.
     default: ""
   render:
-    description: A command that writes the rules on its stdout, run in each commit's files, such as "helm template monitoring charts/monitoring". Or paths.
+    description: A command that writes the rules on its stdout, run in each commit's files, such as "helm template monitoring charts/monitoring". Or paths. Of the job's variables it is given PATH, locale, proxy, CA and Helm directory settings alone, and those RENDER_ENV (in env:) names.
     default: ""
   render-prepare:
     description: A command run in each commit's files before render, such as "helm dependency build charts/monitoring".
@@ -110,7 +110,7 @@ inputs:
     description: the id of one incident, as written down in incidents (or, with serve-url, as lapilli serve has it), the comment is of that incident's hours, with a section called ID with this change that says whether the change still catches it, sooner or later, loses it or gains it (lapilli's --incident ID --compare). With fail-missed, the job fails when the change loses it. Not with room, sweep, by-week or intervals. With serve-url, the request's incident, which serve answers for an incident within the days its entry backtests alone; a serve without the field fails the job.
     default: ""
   sweep:
-    description: true adds to the comment the numbers around each rule the change tunes (a rule that moves its number, its for or both and nothing else of its condition), folded, one table a rule, three at most, the rule before among the rows, judged by the incidents, with the last 7 days kept apart (lapilli's --sweep-changed, with incidents or impact). With serve-url, the request's sweep; a serve without the field is asked again without it.
+    description: true adds to the comment the numbers around each rule the change tunes (a rule that moves its number, its for or both and nothing else of its condition), folded, one table a rule, three at most, the rule before among the rows, judged by the incidents, with the last 7 days kept apart (lapilli's --sweep-changed, with incidents or impact). grid sweeps every number with every for of a Grafana rule too, not a cross of them, each pair a replay of its own (--sweep-grid). With serve-url, the request's sweep and sweep_grid; a serve without a field is asked again without it.
     default: "false"
   intervals:
     description: true gives each precision in the comment the range it could be in, 95% (lapilli's --intervals). With serve-url, the request's intervals; a serve without the field is asked again without it.
@@ -142,7 +142,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: lapilli-project/lapilli/recipes/backtest@04c18cf8ead73870001b6261f1ea8e3bd34b307e # v0.76.1
+    - uses: lapilli-project/lapilli/recipes/backtest@d51f4097c3bdeb8f59e1fe146fac666b5f2f0aa2 # v0.76.2
       with:
         version: ${{ inputs.version }}
         sha256: ${{ inputs.sha256 }}
